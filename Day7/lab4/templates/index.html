@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>ML Prediction</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Breast Cancer Prediction</h1>
+
+        <p>Enter the required details</p>
+
+        <label>Mean Radius</label>
+
+        <input type="number"
+        id="radius"
+        step="any"
+        min="0"
+        required>
+
+        <label>Mean Texture</label>
+
+        <input type="number"
+        id="texture"
+        step="any"
+        min="0"
+        required>
+
+        <button onclick="predict()">Predict</button>
+
+        <h2 id="result"></h2>
+
+    </div>
+
+
+    <script>
+
+        async function predict() {
+
+            let radius = document.getElementById("radius").value;
+
+            let texture = document.getElementById("texture").value;
+
+            if (radius === "" || texture === "" ||
+                Number(radius) < 0 || Number(texture) < 0) {
+
+                document.getElementById("result").innerText =
+                    "Please enter valid values";
+
+                return;
+            }
+
+            let response = await fetch("/predict", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    radius: radius,
+
+                    texture: texture
+
+                })
+
+            });
+
+            let data = await response.json();
+
+            document.getElementById("result").innerText =
+                "Prediction: " + data.prediction;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
